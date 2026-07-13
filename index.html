@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineStream</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f8fc;
+display:flex;
+justify-content:center;
+padding:20px;
+}
+
+.phone{
+
+width:100%;
+max-width:390px;
+background:#fff;
+border-radius:30px;
+overflow:hidden;
+box-shadow:0 20px 60px rgba(0,0,0,.15);
+position:relative;
+}
+
+.container{
+padding:18px;
+padding-bottom:95px;
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:18px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo-icon{
+width:34px;
+height:34px;
+background:#2d73ff;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#fff;
+font-size:18px;
+}
+
+.logo h2{
+font-size:18px;
+font-weight:700;
+color:#111;
+}
+
+.logo span{
+color:#2d73ff;
+}
+
+.icons{
+display:flex;
+gap:18px;
+font-size:20px;
+color:#444;
+}
+
+/* HERO */
+
+.hero{
+background:#0f172a;
+color:#fff;
+border-radius:20px;
+overflow:hidden;
+position:relative;
+height:210px;
+margin-bottom:18px;
+}
+
+.hero img{
+position:absolute;
+right:0;
+top:0;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:.45;
+}
+
+.overlay{
+position:absolute;
+left:18px;
+top:18px;
+width:55%;
+z-index:2;
+}
+
+.badge{
+display:inline-block;
+background:#2d73ff;
+padding:6px 12px;
+border-radius:30px;
+font-size:10px;
+margin-bottom:14px;
+font-weight:600;
+}
+
+.overlay h1{
+font-size:34px;
+font-weight:300;
+letter-spacing:8px;
+margin-bottom:10px;
+}
+
+.overlay p{
+font-size:11px;
+line-height:1.6;
+opacity:.9;
+margin-bottom:18px;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+}
+
+.watch{
+background:#fff;
+color:#111;
+padding:10px 18px;
+border:none;
+border-radius:14px;
+font-weight:600;
+cursor:pointer;
+}
+
+.plus{
+width:44px;
+height:44px;
+border:none;
+border-radius:14px;
+background:rgba(255,255,255,.2);
+color:#fff;
+font-size:24px;
+cursor:pointer;
+}
+
+/* CATEGORY */
+
+.categories{
+display:flex;
+gap:10px;
+overflow:auto;
+padding-bottom:8px;
+margin-bottom:20px;
+}
+
+.categories::-webkit-scrollbar{
+display:none;
+}
+
+.chip{
+padding:9px 15px;
+background:#eef4ff;
+border-radius:12px;
+white-space:nowrap;
+font-size:12px;
+font-weight:500;
+color:#444;
+}
+
+.active{
+background:#2d73ff;
+color:#fff;
+}
+
+/* SECTION */
+
+.section-title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:14px;
+}
+
+.section-title h3{
+font-size:20px;
+}
+
+.section-title a{
+text-decoration:none;
+font-size:13px;
+color:#2d73ff;
+}
+
+/* MOVIES */
+
+.movie-row{
+display:flex;
+gap:14px;
+overflow:auto;
+padding-bottom:10px;
+margin-bottom:25px;
+}
+
+.movie-row::-webkit-scrollbar{
+display:none;
+}
+
+.movie{
+min-width:110px;
+}
+
+.poster{
+width:110px;
+height:155px;
+border-radius:16px;
+overflow:hidden;
+margin-bottom:8px;
+}
+
+.poster img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.movie h4{
+font-size:13px;
+margin-bottom:3px;
+}
+
+.movie p{
+font-size:11px;
+color:#777;
+}
+
+/* CONTINUE */
+
+.watch-card{
+display:flex;
+background:#fff;
+border-radius:18px;
+box-shadow:0 6px 18px rgba(0,0,0,.08);
+overflow:hidden;
+margin-bottom:14px;
+}
+
+.thumb{
+width:120px;
+height:90px;
+position:relative;
+}
+
+.thumb img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.play{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:42px;
+height:42px;
+border-radius:50%;
+background:rgba(255,255,255,.9);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:18px;
+}
+
+.progress{
+position:absolute;
+bottom:0;
+left:0;
+height:5px;
+width:65%;
+background:#2d73ff;
+}
+
+.info{
+padding:12px;
+flex:1;
+}
+
+.info h4{
+font-size:15px;
+margin-bottom:5px;
+}
+
+.info p{
+font-size:11px;
+color:#777;
+margin-bottom:12px;
+}
+
+.percent{
+color:#2d73ff;
+font-size:12px;
+font-weight:600;
+}
+
+/* NAV */
+
+.nav{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+background:#fff;
+display:flex;
+justify-content:space-around;
+padding:14px 0;
+border-top:1px solid #eee;
+}
+
+.nav-item{
+text-align:center;
+font-size:12px;
+color:#888;
+}
+
+.nav-item div{
+font-size:22px;
+margin-bottom:4px;
+}
+
+.nav-item.active{
+color:#2d73ff;
+}
+
+@media(max-width:420px){
+
+body{
+padding:0;
+}
+
+.phone{
+border-radius:0;
+max-width:100%;
+min-height:100vh;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+<div class="container">
+
+<div class="header">
+
+<div class="logo">
+<div class="logo-icon">▶</div>
+<h2>Cine<span>Stream</span></h2>
+</div>
+
+<div class="icons">
+🔍
+🔔
+</div>
+
+</div>
+
+<div class="hero">
+
+<img src="https://picsum.photos/500/300?movie" alt="">
+
+<div class="overlay">
+
+<div class="badge">NEW RELEASE</div>
+
+<h1>DUNE</h1>
+
+<p>
+Paul Atreides unites with Chani and the Fremen while seeking revenge.
+</p>
+
+<div class="buttons">
+<button class="watch">▶ Watch Now</button>
+<button class="plus">+</button>
+</div>
+
+</div>
+
+</div>
+
+<div class="categories">
+
+<div class="chip active">All</div>
+<div class="chip">Movies</div>
+<div class="chip">TV Shows</div>
+<div class="chip">Comedy</div>
+<div class="chip">Action</div>
+<div class="chip">Thriller</div>
+
+</div>
+
+<div class="section-title">
+<h3>Trending Now</h3>
+<a href="#">View all</a>
+</div>
+
+<div class="movie-row">
+
+<div class="movie">
+<div class="poster">
+<img src="https://picsum.photos/200/300?1">
+</div>
+<h4>Inception</h4>
+<p>Sci-Fi • 2010</p>
+</div>
+
+<div class="movie">
+<div class="poster">
+<img src="https://picsum.photos/200/300?2">
+</div>
+<h4>Interstellar</h4>
+<p>Sci-Fi • 2014</p>
+</div>
+
+<div class="movie">
+<div class="poster">
+<img src="https://picsum.photos/200/300?3">
+</div>
+<h4>Dark Knight</h4>
+<p>Action • 2008</p>
+</div>
+
+<div class="movie">
+<div class="poster">
+<img src="https://picsum.photos/200/300?4">
+</div>
+<h4>Avengers</h4>
+<p>Action • 2019</p>
+</div>
+
+</div>
+
+<div class="section-title">
+<h3>Continue Watching</h3>
+</div>
+
+<div class="watch-card">
+
+<div class="thumb">
+<img src="https://picsum.photos/300/200?5">
+<div class="play">▶</div>
+<div class="progress"></div>
+</div>
+
+<div class="info">
+<h4>The Batman</h4>
+<p>2h 56m • 2022 • Action</p>
+<div class="percent">58% completed</div>
+</div>
+
+</div>
+
+<div class="watch-card">
+
+<div class="thumb">
+<img src="https://picsum.photos/300/200?6">
+<div class="play">▶</div>
+<div class="progress" style="width:50%"></div>
+</div>
+
+<div class="info">
+<h4>The Batman</h4>
+<p>2h 56m • 2022 • Action</p>
+<div class="percent">50% completed</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="nav">
+
+<div class="nav-item active">
+<div>🏠</div>
+Home
+</div>
+
+<div class="nav-item">
+<div>🧭</div>
+Explore
+</div>
+
+<div class="nav-item">
+<div>⬇</div>
+Downloads
+</div>
+
+<div class="nav-item">
+<div>🔖</div>
+Watchlist
+</div>
+
+<div class="nav-item">
+<div>👤</div>
+Profile
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.querySelectorAll(".chip").forEach(chip=>{
+chip.onclick=()=>{
+document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+chip.classList.add("active");
+}
+});
+
+</script>
+
+</body>
+</html>
